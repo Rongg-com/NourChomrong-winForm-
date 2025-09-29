@@ -18,12 +18,26 @@ namespace NourChomrong_winForm_.Auth
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
-
+            using (SqlConnection conn = new SqlConnection(DBconnection.Connection))
 
             this.Load += async (s, e) =>
             {
                 if (Properties.Settings.Default.Isloggedin)
                 {
+                    using (SqlConnection conn = new SqlConnection(DBconnection.Connection))
+                    {
+                        try
+                        {
+                            await conn.OpenAsync(); 
+                        }
+                        catch
+                        {
+                            await Task.Delay(700);
+                            MessageBox.Show("Database connection failed. Please Try again or Restart The Program.");
+                            return; 
+                        }
+                    }
+
                     await Task.Delay(700);
                     Mainformload();
                     this.Hide();
@@ -144,7 +158,7 @@ namespace NourChomrong_winForm_.Auth
         }
         private void Mainformload()
         {
-            var form = new Main.Management();
+            var form = new Main.Main();
 
             if (form != null)
             {

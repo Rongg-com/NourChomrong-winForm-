@@ -209,9 +209,11 @@
             // 
             // pictureBox1
             // 
+            pictureBox1.Image = Properties.Resources.icon;
             pictureBox1.Location = new Point(442, 15);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(230, 121);
+            pictureBox1.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox1.TabIndex = 13;
             pictureBox1.TabStop = false;
             // 

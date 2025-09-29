@@ -1,3 +1,5 @@
+using NourChomrong_winForm_.Main.Manager;
+
 namespace NourChomrong_winForm_
 {
     internal static class Program

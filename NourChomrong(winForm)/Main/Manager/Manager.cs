@@ -15,10 +15,16 @@ namespace NourChomrong_winForm_.Main.Manager
 {
     public partial class Manager : Form
     {
+
         public Manager()
         {
             InitializeComponent();
+            Showdata();
+            
         }
+
+      
+
         private void Showdata()
         {
             int userId = Properties.Settings.Default.ID;
@@ -40,6 +46,7 @@ namespace NourChomrong_winForm_.Main.Manager
                 {
                     query += " WHERE items.UserID = @UserID";
                 }
+                
 
                 SqlCommand cmd = new SqlCommand(query, conn);
 
@@ -52,6 +59,12 @@ namespace NourChomrong_winForm_.Main.Manager
                 DataTable dataTable = new DataTable();
                 adapter.Fill(dataTable);
                 dataGridView1.DataSource = dataTable;
+                dataGridView1.ReadOnly = true;
+
+                if (dataGridView1.Columns["ID"] != null)
+                {
+                    dataGridView1.Columns["ID"].Visible = false;
+                }
             }
         }
 
@@ -83,7 +96,7 @@ namespace NourChomrong_winForm_.Main.Manager
                 {
                     Showdata();
                 }
-           
+
                 // this.Hide();
             }
         }
@@ -93,9 +106,15 @@ namespace NourChomrong_winForm_.Main.Manager
             Add_Edit_Manager addForm = new Add_Edit_Manager();
             if (addForm.ShowDialog() == DialogResult.OK)
             {
+
                 Showdata();
             }
-          
+
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }
